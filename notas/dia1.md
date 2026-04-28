@@ -68,7 +68,7 @@ La mayor parte de la gente piensa que este principio se refiere a la separación
 Ese es un concepto que tiene otro nombre: COHESIÓN. 
 
 Este prioncipio habla de la capacidad del cerebro humano. Lo enunció uno de los grandes programadores de la historia: Edsger Dijkstra, en 1974.
-En lo que posteriormente se publicó como un pape: THE HUMBLE PROGRAMMER. Realmente el contenido de ese paper fue el discurso que dió cuando recibió el premio Turing en 1972.
+En lo que posteriormente se publicó como un paper: THE HUMBLE PROGRAMMER. Realmente el contenido de ese paper fue el discurso que dió cuando recibió el premio Turing en 1972.
 
 Hablaba de las limitaciones del cerebro humano.. y de cómo cuando hacemos una tarea, deberiamos concentrarnos solo en esa tarea, ignorando todo lo demás... Simplemente por humildad, entendiendo las limitaciones de nuestro cerebro.
 
@@ -255,11 +255,11 @@ Esta herramienta genera el concepto de deuda técnica... principalmente basándo
 
 
 ---
-
-Las herramientas, los lenguajes, las metodologias, las arquitecturas, los patrones, ....
-  git             java            waterfall         monoliticas
-  maven           python          scrum             microservicios
-  sonarQube       js                                orientasds a eventos
+    svn/cvs
+  Las herramientas, los lenguajes, las metodologias, las arquitecturas, los patrones,               culturas....
+    git             java            waterfall         monoliticas        inyeccion de dependencias  devops
+    maven           python          scrum             microservicios                                pruebas unitarias, integración
+    sonarQube       js                                orientadas a eventos
 
 Todo eso evoluciona en paralelo en el tiempo... para resolver los nuevos problemas que vamos encontrando en cada momento.Si saco 
 una pieza y la intento mete en otro ecosistema, NO ENCAJA!

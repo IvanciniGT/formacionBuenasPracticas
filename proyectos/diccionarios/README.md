@@ -446,3 +446,171 @@ if(miDiccionario.existePalabra("melón")){
     // mostrar mensaje de que la palabra no existe
 }
 ```
+
+
+
+
+```java
+public class ProcesadorDePeticiones {
+
+    // Entre otras cosas
+
+    public void procesarPeticion(String palabra, String idioma, SuministradorDeDiccionarios miSuministrador ) {
+        if(miSuministrador.tienesDiccionarioDe(idioma)){
+            Optional<Diccionario> potencialDiccionario = miSuministrador.getDiccionario(idioma);
+            if(potencialDiccionario.isPresent()){
+                Diccionario diccionario = potencialDiccionario.get();
+                if(diccionario.existe(palabra)){
+                    Optional<List<String>> potencialesSignificados = diccionario.getSignificados(palabra);
+                    if(potencialesSignificados.isPresent()){
+                        System.out.println("La palabra " + palabra + " existe en el diccionario de " + idioma);
+                        System.out.println("y tiene los siguientes significados:");
+                        List<String> significados = potencialesSignificados.get();
+                        for(int i = 0; i < significados.size(); i++){
+                            System.out.println((i+1) + ". " + significados.get(i));
+                        }
+                    } else {
+                        System.out.println("Lo siento, pero tengo problemas al obtener los significados de la palabra " + palabra);
+                    }
+                } else{
+                    System.out.println("La palabra " + palabra + " no existe en el diccionario de " + idioma);
+                }
+            } else {
+                System.out.println("Lo siento, pero tengo problemas al cargar el diccionario de " + idioma);
+            }
+        } else {
+            System.out.println("Lo siento, pero no tengo diccionario de " + idioma);
+        }
+    }
+}
+```
+# Prueba unitaria del camino feliz de procesar petición:
+- Contexto
+  Dado que tengo un suministrador de diccionarios de mentirijillla, que tiene un diccionario de Español.
+  Y dado que ese diccionario tiene la palabra "melón" con los siguientes significados: "Fruto de la planta del melón, de forma esférica u ovalada, con una piel gruesa y rugosa, y una pulpa jugosa y dulce, que se consume como alimento.", "Persona con pocas luces: ERES UN MELON!"
+- Acción
+  Cuando llamo a procesarPeticion con la palabra "melón" y el idioma "ES" y ese suministrador de diccionarios de mentirijilla
+- Comprobación
+  Debe escribir en consola "La palabra melón existe en el diccionario de ES y tiene los siguientes significados: 1. Fruto de la planta del melón, de forma esférica u ovalada, con una piel gruesa y rugosa, y una pulpa jugosa y dulce, que se consume como alimento. 2. Persona con pocas luces: ERES UN MELON!" 
+
+```java
+// ESTE ES EL BATIDOR sobre el que se apoya mi prueba unitaria. En este caso es un STUB, porque es un componente de mentira PREFIJADOS. HARDOCEADOS. que devuelve datos de mentira, pero que me sirve para probar el camino feliz de mi procesador de peticiones.
+public class SuministradorDeDiccionariosDeMentirijilla implements SuministradorDeDiccionarios {
+
+    public boolean tienesDiccionarioDe(String idioma) {
+        return "ES".equals(idioma);
+    }
+
+    public Optional<Diccionario> getDiccionario(String idioma) {
+        if("ES".equals(idioma)){
+            return Optional.of(new DiccionarioDeMentirijilla());
+        } else {
+            return Optional.empty();
+        }
+    }
+    private class DiccionarioDeMentirijilla implements Diccionario {
+        public String getIdioma() {
+            return "ES";
+        }
+
+        public boolean existe(String palabra) {
+            return "melón".equals(palabra);
+        }
+
+        public Optional<List<String>> getSignificados(String palabra) {
+            if("melón".equals(palabra)){
+                return Optional.of(List.of("Fruto de la planta del melón, de forma esférica u ovalada, con una piel gruesa y rugosa, y una pulpa jugosa y dulce, que se consume como alimento.", "Persona con pocas luces: ERES UN MELON!"));
+            } else {
+                return Optional.empty();
+            }
+        }
+    }
+}
+```
+
+
+# Prueba unitaria del camino de no hay diccionario de procesar petición:
+- Contexto
+  Dado que tengo un suministrador de diccionarios de mentirijillla, que no tiene diccionario élfico.
+- Acción
+  Cuando llamo a procesarPeticion con la palabra "melón" y el idioma "ELF" y ese suministrador de diccionarios de mentirijilla
+- Comprobación
+  Debe escribir en consola "Lo siento, pero no tengo diccionario de ELF" 
+
+```java
+public class SuministradorDeDiccionariosDeMentirijilla implements SuministradorDeDiccionarios {
+
+    public boolean tienesDiccionarioDe(String idioma) {
+        return false;
+    }
+
+    public Optional<Diccionario> getDiccionario(String idioma) {
+        return Optional.empty();
+    }
+}
+```
+
+Todas estas clases de prueba hay que montarlas.
+Vamos a romper un mito.. o confirmarlo.
+Si tengo un fichero con 100 líneas de código, para probarlo fácil, neceito al menos 1000 líneas de código.
+El volumen de código de pruebas es entorno a un orden de magnitud superior al volumen de código de producción.
+
+ESTA ES LA REALIDAD.
+
+Y ahora viene la crítica: NO HAY PASTA! NO HAY TIEMPO! NO HAY PERSONAL! NO HAY NADA! NO PUEDO HACER TODO ESO!
+
+Respuesta :
+- Antes: Culpa tuya por no haberlo presupuestado... para la próxima ya sabes!
+- Ahora: Da igual.. con 20 minutos y cualquier IA te montas todas las pruebas y más!
+
+En paralelo deciros que esas clases de mentirijilla REALMENTE NO LAS CREAMOS NOSOTROS. 
+Hay que crearlas... pero lo delegamos a librerias, como Mockito, que nos crean esas clases de mentirijilla por nosotros, y nos permiten configurar su comportamiento de forma muy sencilla.
+
+```java
+
+@Mock // Crea tu una clase que yo pueda posteriormente parametrizar en base a esta interfaz que te doy
+private SuministradorDeDiccionarios miSuministrador;
+@Mock // Crea tu una clase que yo pueda posteriormente parametrizar en base a esta interfaz que te doy
+private Diccionario diccionarioDeMentirijilla;
+
+@Test
+public void probarCaminoFelizDeProcesarPalabra(){
+    // Configuro el comportamiento de mi suministrador de diccionarios de mentirijilla, para que se comporte como yo quiero en este test concreto.
+    Mockito.when(miSuministrador.tienesDiccionarioDe("ES")).thenReturn(true);
+    Mockito.when(diccionarioDeMentirijilla.existe("melón")).thenReturn(true);
+    Mockito.when(diccionarioDeMentirijilla.getSignificados("melón")).thenReturn(Optional.of(List.of("Fruto de la planta del melón, de forma esférica u ovalada, con una piel gruesa y rugosa, y una pulpa jugosa y dulce, que se consume como alimento.", "Persona con pocas luces: ERES UN MELON!")));
+    Mockito.when(miSuministrador.getDiccionario("ES")).thenReturn(Optional.of(diccionarioDeMentirijilla));
+
+    // Aquí iría el código para capturar la salida por consola, para luego poder comprobarla.
+
+    ProcesadorDePeticiones procesadorDePeticiones = new ProcesadorDePeticiones();
+    procesadorDePeticiones.procesarPeticion("melón", "ES", miSuministrador);
+
+    // Aquí iría el código para comprobar que la salida por consola es la esperada.
+}
+
+@ Test
+public void probarCaminoDeNoHayDiccionario(){
+    // Configuro el comportamiento de mi suministrador de diccionarios de mentirijilla, para que se comporte como yo quiero en este test concreto.
+    Mockito.when(miSuministrador.tienesDiccionarioDe("ELF")).thenReturn(false);
+    Mockito.when(miSuministrador.getDiccionario("ELF")).thenReturn(Optional.empty());
+
+    // Aquí iría el código para capturar la salida por consola, para luego poder comprobarla.
+}
+
+@Test
+public void probarCaminoDeNoExisteLaPalabra(){
+    // Configuro el comportamiento de mi suministrador de diccionarios de mentirijilla, para que se comporte como yo quiero en este test concreto.
+    Mockito.when(miSuministrador.tienesDiccionarioDe("ES")).thenReturn(true);
+    Mockito.when(diccionarioDeMentirijilla.existe("archilococo")).thenReturn(false);
+    Mockito.when(miSuministrador.getDiccionario("ES")).thenReturn(Optional.of(diccionarioDeMentirijilla));
+
+    // Aquí iría el código para capturar la salida por consola, para luego poder comprobarla.
+}
+```
+
+Mockito es una librería de JAVA... pero hay 500 en todos los lenguajes de programación, que hacen exactamente lo mismo.
+- .net c# -> Moq
+- js      -> Jest, Sinon.JS
+- python  -> unittest.mock
+- etc...
