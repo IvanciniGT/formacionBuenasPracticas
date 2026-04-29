@@ -614,3 +614,19 @@ Mockito es una librería de JAVA... pero hay 500 en todos los lenguajes de progr
 - js      -> Jest, Sinon.JS
 - python  -> unittest.mock
 - etc...
+
+
+## Top-Down
+Lo que queremos es un sistema que por consola se le pasen argumentos: Palabra e idioma, y nos devuelva:
+- los significados de esa palabra en ese idioma.
+- un mensaje de error si no hay diccionario de ese idioma
+- un mensaje de error si no existe la palabra en ese idioma
+
+### Puedo empezar por la interacción con la UI (API-UI)
+
+#### diccionarios-ui-api.jar
+
+Vamos a aplicar una de las mejores prácticas que tenemos hoy en día en desarrollo de software. Definir las pruebas! Aplicamos TDD
+
+
+        diccionarios-ui-api <- diccionarios-ui-consola-impl

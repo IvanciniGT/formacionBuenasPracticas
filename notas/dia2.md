@@ -52,6 +52,11 @@ Cualquier prueba prueba una sola cosa!
 - Pruebas dinámicas     Las que implican usar el producto para tratar de provocar un fallo. 
 - Pruebas estáticas     Las que no implican usar el producto para tratar de provocar un fallo (revisando el código fuente, o el diseño)
 
+### En base al conocimiento que tenga del objeto de prueba
+
+- Pruebas de caja negra     Cuando desconozco o no me importa cómo está construido el producto, y me guío por lo que se espera de él.
+- Pruebas de caja blanca    Cuando uso el conocimiento que tengo del producto para diseñar mis pruebas.
+
 ### En base al ámbito (contexto) o scope de las pruebas
 
 - Unitarias     Se centra en una característica de un componente AISLADO del sistema.

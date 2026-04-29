@@ -1,0 +1,81 @@
+name: Diccionarios CI
+
+on:
+  push:
+    paths:
+      - 'proyectos/diccionarios/**'
+  pull_request:
+    paths:
+      - 'proyectos/diccionarios/**'
+
+jobs:
+
+  build-and-test:
+    name: Compilar, Testear y Cobertura
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Compilar
+        working-directory: proyectos/diccionarios
+        run: mvn compile
+
+      - name: Ejecutar tests
+        working-directory: proyectos/diccionarios
+        run: mvn test
+
+      - name: Generar informe de cobertura (JaCoCo)
+        working-directory: proyectos/diccionarios
+        run: mvn verify -DskipTests
+
+      - name: Publicar resultados de tests
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: proyectos/diccionarios/**/target/surefire-reports/
+
+      - name: Publicar informe JaCoCo
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-reports
+          path: proyectos/diccionarios/**/target/site/jacoco/
+
+  codeql:
+    name: Análisis CodeQL
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Inicializar CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: java
+
+      - name: Compilar para CodeQL
+        working-directory: proyectos/diccionarios
+        run: mvn compile
+
+      - name: Ejecutar análisis CodeQL
+        uses: github/codeql-action/analyze@v3
