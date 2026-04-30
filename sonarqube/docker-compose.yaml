@@ -43,3 +43,8 @@ volumes:
   sonarqube_logs:
   postgresql:
 
+# docker compose up
+# docker compose down
+# docker compose stop
+# docker compose start
+# docker compose up -d # Arranca en segundo plano

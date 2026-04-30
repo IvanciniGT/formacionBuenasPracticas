@@ -262,3 +262,4 @@ Habrá que avisarle! a Github Actions que solo ejecute el pipeline con lo que ha
 
 En githubactions, no vamos a configurar el sonarqube... ya que githubactions no tiene acceso a mi sonarqube de mi máquina.
 Pero.. github actions tiene su propio "sonarqube"... que se llama CodeQL. Es un servicio de análisis de código que ofrece Github. Es un poco más limitado que sonarQube, pero es gratis y fácil de configurar.
+
